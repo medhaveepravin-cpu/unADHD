@@ -174,13 +174,18 @@ final class IntentStore: ObservableObject {
         if let url = URL(string: t), let scheme = url.scheme, scheme != "file" {
             NSWorkspace.shared.open(url); return
         }
-        // For an app name, ALWAYS use `open -a`: it launches the app if needed AND
-        // brings an already-running app to the front (NSRunningApplication.activate()
-        // is unreliable from a background app on recent macOS).
-        let p = Process()
-        p.executableURL = URL(fileURLWithPath: "/usr/bin/open")
-        p.arguments = ["-a", t]
-        do { try p.run() } catch { NSLog("unADHD: couldn't open '\(t)': \(error.localizedDescription)") }
+        // For an app name, resolve it to the installed app bundle and open it via
+        // LaunchServices. openApplication(at:) launches the app if needed AND brings a
+        // running instance to the front — reliable from a background app, and unlike
+        // shelling out to `/usr/bin/open` it is App Sandbox-safe (the Mac App Store
+        // sandbox blocks launching subprocesses).
+        let ws = NSWorkspace.shared
+        if let path = ws.fullPath(forApplication: t) {
+            ws.openApplication(at: URL(fileURLWithPath: path),
+                               configuration: NSWorkspace.OpenConfiguration())
+        } else {
+            NSLog("unADHD: couldn't resolve app '\(t)'")
+        }
     }
 
     // MARK: - Persistence (M1)
