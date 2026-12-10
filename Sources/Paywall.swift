@@ -189,15 +189,25 @@ struct PaywallView: View {
 
     private var footer: some View {
         VStack(spacing: 8) {
-            Button {
-                Task { await pro.restore() }
-            } label: {
-                Text("Restore purchases")
-                    .font(Theme.Typo.caption)
-                    .foregroundStyle(Theme.accent)
+            HStack(spacing: 14) {
+                Button {
+                    Task { await pro.restore() }
+                } label: {
+                    Text("Restore purchases")
+                        .font(Theme.Typo.caption).foregroundStyle(Theme.accent)
+                }
+                .buttonStyle(.plain)
+                .disabled(pro.working)
+
+                Button {
+                    store.showPaywall = false
+                    store.showLogin = true
+                } label: {
+                    Text("Already Pro? Sign in")
+                        .font(Theme.Typo.caption).foregroundStyle(Theme.accent)
+                }
+                .buttonStyle(.plain)
             }
-            .buttonStyle(.plain)
-            .disabled(pro.working)
 
             Text("Auto-renews until cancelled. Manage or cancel anytime in System Settings ▸ Apple ID ▸ Subscriptions.")
                 .font(.system(size: 10, weight: .medium, design: .rounded))

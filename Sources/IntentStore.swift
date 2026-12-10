@@ -72,6 +72,10 @@ final class IntentStore: ObservableObject {
     // or tapped from the Settings "Upgrade" row.
     @Published var showPaywall = false
 
+    // Drives the sign-in / sign-up overlay (account + sync). Optional — the free
+    // app never requires it.
+    @Published var showLogin = false
+
     // How many intents have been added today, and which day that count is for.
     @Published private(set) var addsToday = 0
     private var addCountDay = IntentStore.todayKey()

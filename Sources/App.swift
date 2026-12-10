@@ -36,6 +36,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // Kick off StoreKit: load products and refresh the Pro entitlement so
         // isPro is correct from launch (renewals, refunds, cross-device purchases).
         _ = ProStore.shared
+
+        // Restore any saved account session and refresh server-side Pro.
+        _ = AccountManager.shared
     }
 }
 
