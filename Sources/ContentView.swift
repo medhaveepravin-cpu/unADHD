@@ -4,6 +4,7 @@ import UniformTypeIdentifiers
 
 struct ContentView: View {
     @ObservedObject var store = IntentStore.shared
+    @ObservedObject private var account = AccountManager.shared
     @State private var launchAtLogin = LoginItem.isEnabled
     @State private var tab: Tab = .focus
     @State private var showTargetOptions = false   // Add screen: destination picker
@@ -50,9 +51,23 @@ struct ContentView: View {
                     .transition(.opacity)
                     .zIndex(1)
             }
+
+            if store.showPaywall {
+                PaywallView(store: store)
+                    .transition(.opacity)
+                    .zIndex(2)
+            }
+
+            if store.showLogin {
+                LoginView(store: store)
+                    .transition(.opacity)
+                    .zIndex(3)
+            }
         }
         .frame(width: 460, height: 660)
         .animation(Theme.Motion.gentle, value: store.showOnboarding)
+        .animation(Theme.Motion.gentle, value: store.showPaywall)
+        .animation(Theme.Motion.gentle, value: store.showLogin)
         .animation(Theme.Motion.spring, value: tab)
     }
 
@@ -301,6 +316,8 @@ struct ContentView: View {
             VStack(alignment: .leading, spacing: Theme.Space.xl) {
                 screenHeader("Settings", subtitle: "Make Una yours")
 
+                proCard
+
                 settingsGroup("FOCUS AIDS") {
                     Toggle("Show floating card", isOn: $store.showFloatingCard)
                     Divider().overlay(Theme.surfaceStroke)
@@ -315,6 +332,8 @@ struct ContentView: View {
                     Toggle("Launch at login", isOn: $launchAtLogin)
                         .onChange(of: launchAtLogin) { on in LoginItem.set(on) }
                 }
+
+                accountGroup
 
                 Button { store.replayOnboarding() } label: {
                     HStack(spacing: Theme.Space.md) {
@@ -407,6 +426,102 @@ struct ContentView: View {
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    // Pro status / upgrade entry point, pinned at the top of Settings.
+    @ViewBuilder private var proCard: some View {
+        if store.isPro {
+            HStack(spacing: Theme.Space.md) {
+                Image(systemName: "checkmark.seal.fill")
+                    .font(.system(size: 26))
+                    .foregroundStyle(Theme.accent)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("unADHD Pro")
+                        .font(Theme.Typo.headline).foregroundStyle(Theme.ink)
+                    Text("Unlimited intents · syncing across your devices")
+                        .font(Theme.Typo.caption).foregroundStyle(Theme.subtle)
+                }
+                Spacer()
+            }
+            .padding(Theme.Space.lg)
+            .frame(maxWidth: .infinity)
+            .themeCard(radius: Theme.Radius.lg, fill: Theme.cardBottom, stroke: Theme.cardStroke)
+        } else {
+            Button { store.showPaywall = true } label: {
+                HStack(spacing: Theme.Space.md) {
+                    Image(systemName: "sparkles")
+                        .font(.system(size: 22, weight: .semibold))
+                        .foregroundStyle(.white)
+                        .frame(width: 44, height: 44)
+                        .background(Circle().fill(Theme.accentMuted))
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Upgrade to Pro")
+                            .font(Theme.Typo.headline).foregroundStyle(Theme.ink)
+                        Text(store.remainingFreeAddsToday > 0
+                             ? "\(store.remainingFreeAddsToday) of \(IntentStore.freeDailyLimit) intents left today · unlock unlimited + sync"
+                             : "Daily limit reached · unlock unlimited + sync")
+                            .font(Theme.Typo.caption).foregroundStyle(Theme.subtle)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    Spacer(minLength: Theme.Space.sm)
+                    Image(systemName: "chevron.right").foregroundStyle(Theme.subtle)
+                }
+                .padding(Theme.Space.lg)
+                .frame(maxWidth: .infinity)
+                .background(
+                    RoundedRectangle(cornerRadius: Theme.Radius.lg, style: .continuous)
+                        .fill(Theme.accent.opacity(0.07))
+                        .overlay(RoundedRectangle(cornerRadius: Theme.Radius.lg, style: .continuous)
+                            .stroke(Theme.accent.opacity(0.25), lineWidth: 1))
+                )
+            }
+            .buttonStyle(.plain)
+        }
+    }
+
+    // Account: sign in to sync / carry Pro across devices, or sign out.
+    @ViewBuilder private var accountGroup: some View {
+        VStack(alignment: .leading, spacing: Theme.Space.sm) {
+            label("ACCOUNT")
+            VStack(alignment: .leading, spacing: Theme.Space.md) {
+                if account.signedIn {
+                    HStack(spacing: Theme.Space.md) {
+                        Image(systemName: "person.crop.circle.fill")
+                            .font(.system(size: 22)).foregroundStyle(Theme.accent)
+                        VStack(alignment: .leading, spacing: 1) {
+                            Text(account.email ?? "Signed in")
+                                .font(Theme.Typo.callout).foregroundStyle(Theme.ink).lineLimit(1)
+                            Text("Syncing across your devices")
+                                .font(Theme.Typo.caption).foregroundStyle(Theme.subtle)
+                        }
+                        Spacer()
+                        Button("Sign out") { Task { await account.signOut() } }
+                            .buttonStyle(.plain)
+                            .font(Theme.Typo.callout).foregroundStyle(Theme.accent)
+                    }
+                } else {
+                    Button { store.showLogin = true } label: {
+                        HStack(spacing: Theme.Space.md) {
+                            Image(systemName: "icloud.and.arrow.up")
+                                .font(.system(size: 20)).foregroundStyle(Theme.accent)
+                            VStack(alignment: .leading, spacing: 1) {
+                                Text("Sign in to sync")
+                                    .font(Theme.Typo.callout).foregroundStyle(Theme.ink)
+                                Text("Carry your intents & Pro across devices")
+                                    .font(Theme.Typo.caption).foregroundStyle(Theme.subtle)
+                            }
+                            Spacer()
+                            Image(systemName: "chevron.right").foregroundStyle(Theme.subtle)
+                        }
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+            .padding(Theme.Space.lg)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .themeCard()
+        }
     }
 
     @ViewBuilder private func settingsGroup<Content: View>(_ heading: String,

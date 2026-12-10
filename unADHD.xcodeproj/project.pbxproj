@@ -7,20 +7,26 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		1D8C4A66DD5A8C566183D1E2 /* LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3901AD410AA6E4F2A1D18AF7 /* LoginView.swift */; };
 		200AEFA1F8D5B0426A458810 /* mascot.png in Resources */ = {isa = PBXBuildFile; fileRef = 74770853E9F05762A5494F4C /* mascot.png */; };
 		584B7934B72CC9A90776EB13 /* Speech.swift in Sources */ = {isa = PBXBuildFile; fileRef = DED2EE3798D4CDC9354127EA /* Speech.swift */; };
 		66169276D4F381AD7C565BC4 /* mascot_hi.png in Resources */ = {isa = PBXBuildFile; fileRef = 68ABAF11B246ECD6FA1FCA29 /* mascot_hi.png */; };
 		6983FEC3AFBB8096405768B9 /* menubar.png in Resources */ = {isa = PBXBuildFile; fileRef = 8A3F29961BD0BDF8D0CC9097 /* menubar.png */; };
+		6C72C5C713C963A40C12E215 /* Supabase in Frameworks */ = {isa = PBXBuildFile; productRef = B60A48E7A77B171397D4114B /* Supabase */; };
 		7C5A8D616909F41CFC603401 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FDF2CB177EE0482A222D2AE /* Theme.swift */; };
 		808E541D21B0D318D3342F18 /* FrontmostTracker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 067C66BE1A5DEAAB34762B5B /* FrontmostTracker.swift */; };
 		939FA008F99BE79A32E962E9 /* NudgeEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = D77F30C10C26652A170289FC /* NudgeEngine.swift */; };
 		95699C4A0BB7B4671649E146 /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29B58A3D0EDBBFBA6503F245 /* App.swift */; };
 		9A823F27AEC3ADD0EF57609A /* QuickCapture.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E2C724E0189809DB9851EA1 /* QuickCapture.swift */; };
+		A06C5EAF6EE477B9CB27AFDE /* Paywall.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78B19D9E3C74F00273FF34E2 /* Paywall.swift */; };
 		B01E80B03BB46287E73D304D /* FloatingCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 678C0C30E51B98AA12F876B4 /* FloatingCard.swift */; };
+		B119536BC25E9A4DCC183754 /* SupabaseConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 560512B570B99873CB9906E0 /* SupabaseConfig.swift */; };
 		B523DBEA4546E3AB46FD1AC6 /* LoginItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06EC0BDE0FC5325A8889AC59 /* LoginItem.swift */; };
 		B9FBCA2ACAB09EB14A47213B /* MenuBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB1FE80FE6ECC8C6498D165D /* MenuBarView.swift */; };
 		BF1B906BE14A3026028A6225 /* Onboarding.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10F5F13FC9F03C4F0D2530CE /* Onboarding.swift */; };
 		DB7306185045936E191D761C /* HotKeyManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7375FF67C7DF5AFBA897AE4 /* HotKeyManager.swift */; };
+		DD3BE3F46E8C75A2094D8B98 /* ProStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5C6E1EFE69C28401A26E559 /* ProStore.swift */; };
+		E72DEA7C3CE474C4473267E9 /* AccountManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4300FB04A1FB47E76DF54BCD /* AccountManager.swift */; };
 		F551509EFB54BDEC2DE97F11 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ACB594522C9758DB98843E7A /* ContentView.swift */; };
 		F5ADCBB827D208134D5F3C41 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 924BAAEC45A5E52DE0F64D8C /* Assets.xcassets */; };
 		FAC25A93DF21F50D63AADCBD /* IntentStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 212C40A5EE7090639E4F857A /* IntentStore.swift */; };
@@ -34,18 +40,35 @@
 		212C40A5EE7090639E4F857A /* IntentStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IntentStore.swift; sourceTree = "<group>"; };
 		21E073D874767D9D15704700 /* unADHD.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = unADHD.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		29B58A3D0EDBBFBA6503F245 /* App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
+		3901AD410AA6E4F2A1D18AF7 /* LoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginView.swift; sourceTree = "<group>"; };
+		4300FB04A1FB47E76DF54BCD /* AccountManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountManager.swift; sourceTree = "<group>"; };
+		525EA5BF99F42B5F767E699D /* Store.storekit */ = {isa = PBXFileReference; path = Store.storekit; sourceTree = "<group>"; };
+		560512B570B99873CB9906E0 /* SupabaseConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupabaseConfig.swift; sourceTree = "<group>"; };
 		678C0C30E51B98AA12F876B4 /* FloatingCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FloatingCard.swift; sourceTree = "<group>"; };
 		68ABAF11B246ECD6FA1FCA29 /* mascot_hi.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = mascot_hi.png; sourceTree = "<group>"; };
 		74770853E9F05762A5494F4C /* mascot.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = mascot.png; sourceTree = "<group>"; };
+		78B19D9E3C74F00273FF34E2 /* Paywall.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Paywall.swift; sourceTree = "<group>"; };
 		8A3F29961BD0BDF8D0CC9097 /* menubar.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = menubar.png; sourceTree = "<group>"; };
 		924BAAEC45A5E52DE0F64D8C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		9E2C724E0189809DB9851EA1 /* QuickCapture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickCapture.swift; sourceTree = "<group>"; };
 		ACB594522C9758DB98843E7A /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		B5C6E1EFE69C28401A26E559 /* ProStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProStore.swift; sourceTree = "<group>"; };
 		D7375FF67C7DF5AFBA897AE4 /* HotKeyManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HotKeyManager.swift; sourceTree = "<group>"; };
 		D77F30C10C26652A170289FC /* NudgeEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NudgeEngine.swift; sourceTree = "<group>"; };
 		DED2EE3798D4CDC9354127EA /* Speech.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Speech.swift; sourceTree = "<group>"; };
 		EB1FE80FE6ECC8C6498D165D /* MenuBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		0608CFF1749426E4F730C47B /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6C72C5C713C963A40C12E215 /* Supabase in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
 		792524D104C66DA1A202CB60 /* Resources */ = {
@@ -69,6 +92,7 @@
 		CB8AA53F89E497EB2ED6C5B7 /* Sources */ = {
 			isa = PBXGroup;
 			children = (
+				4300FB04A1FB47E76DF54BCD /* AccountManager.swift */,
 				29B58A3D0EDBBFBA6503F245 /* App.swift */,
 				ACB594522C9758DB98843E7A /* ContentView.swift */,
 				678C0C30E51B98AA12F876B4 /* FloatingCard.swift */,
@@ -76,11 +100,15 @@
 				D7375FF67C7DF5AFBA897AE4 /* HotKeyManager.swift */,
 				212C40A5EE7090639E4F857A /* IntentStore.swift */,
 				06EC0BDE0FC5325A8889AC59 /* LoginItem.swift */,
+				3901AD410AA6E4F2A1D18AF7 /* LoginView.swift */,
 				EB1FE80FE6ECC8C6498D165D /* MenuBarView.swift */,
 				D77F30C10C26652A170289FC /* NudgeEngine.swift */,
 				10F5F13FC9F03C4F0D2530CE /* Onboarding.swift */,
+				78B19D9E3C74F00273FF34E2 /* Paywall.swift */,
+				B5C6E1EFE69C28401A26E559 /* ProStore.swift */,
 				9E2C724E0189809DB9851EA1 /* QuickCapture.swift */,
 				DED2EE3798D4CDC9354127EA /* Speech.swift */,
+				560512B570B99873CB9906E0 /* SupabaseConfig.swift */,
 				0FDF2CB177EE0482A222D2AE /* Theme.swift */,
 			);
 			path = Sources;
@@ -90,6 +118,7 @@
 			isa = PBXGroup;
 			children = (
 				924BAAEC45A5E52DE0F64D8C /* Assets.xcassets */,
+				525EA5BF99F42B5F767E699D /* Store.storekit */,
 				792524D104C66DA1A202CB60 /* Resources */,
 				CB8AA53F89E497EB2ED6C5B7 /* Sources */,
 				C42978F06BEE7AC4EE043696 /* Products */,
@@ -105,6 +134,7 @@
 			buildPhases = (
 				5DF0D8C2BA5C96D50B500789 /* Sources */,
 				6C901879F13BC5C516F7F2B8 /* Resources */,
+				0608CFF1749426E4F730C47B /* Frameworks */,
 			);
 			buildRules = (
 			);
@@ -112,6 +142,7 @@
 			);
 			name = unADHD;
 			packageProductDependencies = (
+				B60A48E7A77B171397D4114B /* Supabase */,
 			);
 			productName = unADHD;
 			productReference = 21E073D874767D9D15704700 /* unADHD.app */;
@@ -141,6 +172,9 @@
 			);
 			mainGroup = E4D46728128D27AB7D6A61B1;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				CFB6C9E279449CD28B3D9FB4 /* XCRemoteSwiftPackageReference "supabase-swift" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = C42978F06BEE7AC4EE043696 /* Products */;
 			projectDirPath = "";
@@ -170,6 +204,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				E72DEA7C3CE474C4473267E9 /* AccountManager.swift in Sources */,
 				95699C4A0BB7B4671649E146 /* App.swift in Sources */,
 				F551509EFB54BDEC2DE97F11 /* ContentView.swift in Sources */,
 				B01E80B03BB46287E73D304D /* FloatingCard.swift in Sources */,
@@ -177,11 +212,15 @@
 				DB7306185045936E191D761C /* HotKeyManager.swift in Sources */,
 				FAC25A93DF21F50D63AADCBD /* IntentStore.swift in Sources */,
 				B523DBEA4546E3AB46FD1AC6 /* LoginItem.swift in Sources */,
+				1D8C4A66DD5A8C566183D1E2 /* LoginView.swift in Sources */,
 				B9FBCA2ACAB09EB14A47213B /* MenuBarView.swift in Sources */,
 				939FA008F99BE79A32E962E9 /* NudgeEngine.swift in Sources */,
 				BF1B906BE14A3026028A6225 /* Onboarding.swift in Sources */,
+				A06C5EAF6EE477B9CB27AFDE /* Paywall.swift in Sources */,
+				DD3BE3F46E8C75A2094D8B98 /* ProStore.swift in Sources */,
 				9A823F27AEC3ADD0EF57609A /* QuickCapture.swift in Sources */,
 				584B7934B72CC9A90776EB13 /* Speech.swift in Sources */,
+				B119536BC25E9A4DCC183754 /* SupabaseConfig.swift in Sources */,
 				7C5A8D616909F41CFC603401 /* Theme.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -374,6 +413,25 @@
 			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		CFB6C9E279449CD28B3D9FB4 /* XCRemoteSwiftPackageReference "supabase-swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/supabase/supabase-swift";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		B60A48E7A77B171397D4114B /* Supabase */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = CFB6C9E279449CD28B3D9FB4 /* XCRemoteSwiftPackageReference "supabase-swift" */;
+			productName = Supabase;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = A23FDDE0DC3F8BF535C7ED69 /* Project object */;
 }
