@@ -55,6 +55,27 @@ final class IntentStore: ObservableObject {
     // from the "How it works" button. Persisted separately so it survives relaunch.
     @Published var showOnboarding: Bool = false
 
+    // MARK: - unADHD Pro
+
+    // Free tier: this many *new* intents per calendar day. Pro: unlimited.
+    static let freeDailyLimit = 10
+
+    // True when the user has Pro — unlimited daily intents + cross-device sync.
+    // Derived (never set directly): Apple IAP entitlement OR a server/account
+    // entitlement, OR'd together so Pro bought on any platform unlocks everywhere.
+    // ProStore (StoreKit) and, later, the Supabase account layer feed into it.
+    @Published private(set) var isPro = false
+    private var appleEntitled = false
+    private var serverEntitled = false
+
+    // Drives the paywall overlay. Flipped on when a free user hits the daily cap,
+    // or tapped from the Settings "Upgrade" row.
+    @Published var showPaywall = false
+
+    // How many intents have been added today, and which day that count is for.
+    @Published private(set) var addsToday = 0
+    private var addCountDay = IntentStore.todayKey()
+
     // The single current focus.
     var current: Intent? { intents.first(where: { !$0.done }) }
     var remainingCount: Int { intents.filter { !$0.done }.count }
@@ -67,11 +88,13 @@ final class IntentStore: ObservableObject {
     func add() {
         let t = draftTitle.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !t.isEmpty else { return }
+        guard allowAdd() else { return }   // free daily cap reached → paywall
         var tgt = draftTarget
         if autoCapture, let last = FrontmostTracker.shared.lastApp, !last.isEmpty {
             tgt = last
         }
         intents.append(Intent(title: t, target: tgt))
+        countAdd()
         draftTitle = ""
         if !showFloatingCard { showFloatingCard = true }
     }
@@ -98,7 +121,9 @@ final class IntentStore: ObservableObject {
     func quickAdd(title: String, target: String) {
         let t = title.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !t.isEmpty else { return }
+        guard allowAdd() else { return }   // free daily cap reached → paywall
         intents.append(Intent(title: t, target: target))
+        countAdd()
         if !showFloatingCard { showFloatingCard = true }
     }
 
@@ -188,6 +213,60 @@ final class IntentStore: ObservableObject {
         }
     }
 
+    // MARK: - Pro entitlement & daily cap
+
+    /// Called by ProStore after checking Apple's current entitlements.
+    func setAppleEntitlement(_ on: Bool) { appleEntitled = on; recomputePro() }
+
+    /// Called by the account layer (Supabase) once sign-in reports Pro on the
+    /// user's account — so Pro follows the account across platforms.
+    func setServerEntitlement(_ on: Bool) { serverEntitled = on; recomputePro() }
+
+    private func recomputePro() {
+        let v = appleEntitled || serverEntitled
+        if v != isPro { isPro = v }
+        // Cache so a Pro user isn't briefly capped at cold launch, before StoreKit
+        // answers. The real sources (Apple / server) correct it moments later.
+        d.set(v, forKey: K.cachedPro)
+    }
+
+    /// Free adds left today (Int.max when Pro). Rolls the counter at local midnight.
+    var remainingFreeAddsToday: Int {
+        rolloverIfNeeded()
+        return isPro ? .max : max(0, Self.freeDailyLimit - addsToday)
+    }
+
+    private static func todayKey() -> String {
+        let f = DateFormatter()
+        f.calendar = Calendar.current
+        f.locale = Locale(identifier: "en_US_POSIX")
+        f.dateFormat = "yyyy-MM-dd"
+        return f.string(from: Date())
+    }
+
+    private func rolloverIfNeeded() {
+        let today = Self.todayKey()
+        if today != addCountDay {
+            addCountDay = today
+            addsToday = 0
+            if !loading { save() }
+        }
+    }
+
+    /// Gate an add against the free daily limit. On the free tier, flips the
+    /// paywall on and returns false once the day's 10 intents are used up.
+    private func allowAdd() -> Bool {
+        rolloverIfNeeded()
+        if isPro { return true }
+        if addsToday >= Self.freeDailyLimit {
+            showPaywall = true
+            return false
+        }
+        return true
+    }
+
+    private func countAdd() { addsToday += 1; save() }
+
     // MARK: - Persistence (M1)
 
     private let d = UserDefaults.standard
@@ -199,6 +278,9 @@ final class IntentStore: ObservableObject {
         // Bumped to v2 in 0.6.1 so everyone updating sees the redesigned tour
         // (new screens, the destination menu, and dragging the floating card) once.
         static let onboarded = "hasOnboarded.v2"
+        // Pro + daily cap (0.7).
+        static let addsToday = "addsToday", addCountDay = "addCountDay"
+        static let cachedPro = "cachedPro"
     }
 
     init() { load() }
@@ -218,6 +300,18 @@ final class IntentStore: ObservableObject {
         if d.object(forKey: K.card) != nil { showFloatingCard = d.bool(forKey: K.card) }
         if d.object(forKey: K.nudge)  != nil { nudgesEnabled = d.bool(forKey: K.nudge) }
         if d.object(forKey: K.notify) != nil { nudgeNotify = d.bool(forKey: K.notify) }
+
+        // Daily cap counters (reset later by rolloverIfNeeded if the day changed).
+        addCountDay = d.string(forKey: K.addCountDay) ?? Self.todayKey()
+        addsToday = d.integer(forKey: K.addsToday)
+        // Last-known Pro, so a Pro user isn't capped in the first second of launch
+        // before StoreKit answers. ProStore / the account layer correct it shortly.
+        if d.object(forKey: K.cachedPro) != nil {
+            appleEntitled = d.bool(forKey: K.cachedPro)
+        }
+        recomputePro()
+        rolloverIfNeeded()
+
         // Show the tutorial the first time the app ever runs.
         showOnboarding = (d.object(forKey: K.onboarded) == nil)
         loading = false
@@ -231,5 +325,7 @@ final class IntentStore: ObservableObject {
         d.set(showFloatingCard, forKey: K.card)
         d.set(nudgesEnabled, forKey: K.nudge)
         d.set(nudgeNotify, forKey: K.notify)
+        d.set(addsToday, forKey: K.addsToday)
+        d.set(addCountDay, forKey: K.addCountDay)
     }
 }

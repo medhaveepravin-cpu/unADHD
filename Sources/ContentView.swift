@@ -50,9 +50,16 @@ struct ContentView: View {
                     .transition(.opacity)
                     .zIndex(1)
             }
+
+            if store.showPaywall {
+                PaywallView(store: store)
+                    .transition(.opacity)
+                    .zIndex(2)
+            }
         }
         .frame(width: 460, height: 660)
         .animation(Theme.Motion.gentle, value: store.showOnboarding)
+        .animation(Theme.Motion.gentle, value: store.showPaywall)
         .animation(Theme.Motion.spring, value: tab)
     }
 
@@ -301,6 +308,8 @@ struct ContentView: View {
             VStack(alignment: .leading, spacing: Theme.Space.xl) {
                 screenHeader("Settings", subtitle: "Make Una yours")
 
+                proCard
+
                 settingsGroup("FOCUS AIDS") {
                     Toggle("Show floating card", isOn: $store.showFloatingCard)
                     Divider().overlay(Theme.surfaceStroke)
@@ -407,6 +416,57 @@ struct ContentView: View {
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    // Pro status / upgrade entry point, pinned at the top of Settings.
+    @ViewBuilder private var proCard: some View {
+        if store.isPro {
+            HStack(spacing: Theme.Space.md) {
+                Image(systemName: "checkmark.seal.fill")
+                    .font(.system(size: 26))
+                    .foregroundStyle(Theme.accent)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("unADHD Pro")
+                        .font(Theme.Typo.headline).foregroundStyle(Theme.ink)
+                    Text("Unlimited intents · syncing across your devices")
+                        .font(Theme.Typo.caption).foregroundStyle(Theme.subtle)
+                }
+                Spacer()
+            }
+            .padding(Theme.Space.lg)
+            .frame(maxWidth: .infinity)
+            .themeCard(radius: Theme.Radius.lg, fill: Theme.cardBottom, stroke: Theme.cardStroke)
+        } else {
+            Button { store.showPaywall = true } label: {
+                HStack(spacing: Theme.Space.md) {
+                    Image(systemName: "sparkles")
+                        .font(.system(size: 22, weight: .semibold))
+                        .foregroundStyle(.white)
+                        .frame(width: 44, height: 44)
+                        .background(Circle().fill(Theme.accentMuted))
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Upgrade to Pro")
+                            .font(Theme.Typo.headline).foregroundStyle(Theme.ink)
+                        Text(store.remainingFreeAddsToday > 0
+                             ? "\(store.remainingFreeAddsToday) of \(IntentStore.freeDailyLimit) intents left today · unlock unlimited + sync"
+                             : "Daily limit reached · unlock unlimited + sync")
+                            .font(Theme.Typo.caption).foregroundStyle(Theme.subtle)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    Spacer(minLength: Theme.Space.sm)
+                    Image(systemName: "chevron.right").foregroundStyle(Theme.subtle)
+                }
+                .padding(Theme.Space.lg)
+                .frame(maxWidth: .infinity)
+                .background(
+                    RoundedRectangle(cornerRadius: Theme.Radius.lg, style: .continuous)
+                        .fill(Theme.accent.opacity(0.07))
+                        .overlay(RoundedRectangle(cornerRadius: Theme.Radius.lg, style: .continuous)
+                            .stroke(Theme.accent.opacity(0.25), lineWidth: 1))
+                )
+            }
+            .buttonStyle(.plain)
+        }
     }
 
     @ViewBuilder private func settingsGroup<Content: View>(_ heading: String,

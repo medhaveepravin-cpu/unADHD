@@ -32,6 +32,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         HotKeyManager.shared.register()
 
         nudgeEngine.start()   // M5
+
+        // Kick off StoreKit: load products and refresh the Pro entitlement so
+        // isPro is correct from launch (renewals, refunds, cross-device purchases).
+        _ = ProStore.shared
     }
 }
 
