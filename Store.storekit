@@ -1,7 +1,23 @@
 {
   "identifier" : "A1B2C3D4-0000-0000-0000-00000000AAAA",
   "nonRenewingSubscriptions" : [],
-  "products" : [],
+  "products" : [
+    {
+      "displayPrice" : "39.99",
+      "familyShareable" : false,
+      "internalID" : "50000000-0000-0000-0000-00000000E001",
+      "localizations" : [
+        {
+          "description" : "Unlimited intents forever. One payment, no subscription.",
+          "displayName" : "unADHD Pro — Lifetime",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "com.mvpinnoventures.unadhd.pro.lifetime",
+      "referenceName" : "Pro Lifetime",
+      "type" : "NonConsumable"
+    }
+  ],
   "settings" : {
     "_applicationInternalID" : "",
     "_developerTeamID" : "",

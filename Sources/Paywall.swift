@@ -31,10 +31,15 @@ struct PaywallView: View {
                 .transition(.scale(scale: 0.96).combined(with: .opacity))
         }
         .animation(Theme.Motion.gentle, value: pro.products.count)
-        .onAppear { if selected == nil { selected = pro.products.last ?? pro.products.first } }
+        .onAppear { if selected == nil { selected = defaultProduct } }
         .onChange(of: pro.products.count) { _ in
-            if selected == nil { selected = pro.products.last ?? pro.products.first }
+            if selected == nil { selected = defaultProduct }
         }
+    }
+
+    // Default to Yearly — best recurring value, not the highest sticker price.
+    private var defaultProduct: Product? {
+        pro.products.first(where: { $0.id == ProStore.ProductID.yearly }) ?? pro.products.first
     }
 
     private var card: some View {
@@ -171,7 +176,8 @@ struct PaywallView: View {
     }
 
     private func planFallbackName(_ product: Product) -> String {
-        product.id.contains("yearly") ? "Yearly" : "Monthly"
+        if product.id.contains("lifetime") { return "Lifetime" }
+        return product.id.contains("yearly") ? "Yearly" : "Monthly"
     }
 
     private var subscribeButton: some View {
@@ -190,7 +196,10 @@ struct PaywallView: View {
     }
 
     private var subscribeTitle: String {
-        if let p = selected, !pro.introOfferText(for: p).isEmpty { return "Start free trial" }
+        if let p = selected {
+            if pro.isLifetime(p) { return "Unlock Pro forever" }
+            if !pro.introOfferText(for: p).isEmpty { return "Start free trial" }
+        }
         return "Upgrade to Pro"
     }
 
@@ -218,7 +227,9 @@ struct PaywallView: View {
                 }
             }
 
-            Text("Auto-renews until cancelled. Manage or cancel anytime in System Settings ▸ Apple ID ▸ Subscriptions.")
+            Text(selected.map { pro.isLifetime($0) } == true
+                 ? "One-time purchase — yours forever, no subscription."
+                 : "Auto-renews until cancelled. Manage or cancel anytime in System Settings ▸ Apple ID ▸ Subscriptions.")
                 .font(.system(size: 10, weight: .medium, design: .rounded))
                 .foregroundStyle(Theme.subtle)
                 .multilineTextAlignment(.center)

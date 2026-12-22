@@ -52,7 +52,7 @@ Everything you've captured waits in a simple queue you can reorder and clear. Th
 No account. No tracking. No analytics. Everything stays on your Mac, and speech is transcribed on-device.
 
 **Free, with Pro when you want more**
-unADHD is free to use, with up to 10 new intents a day. Upgrade to **unADHD Pro** for unlimited intents, with a free trial. More Pro features are on the way.
+unADHD is free to use, with up to 10 new intents a day. Upgrade to **unADHD Pro** for unlimited intents — monthly or yearly (with a 7-day free trial), or a one-time lifetime unlock. More Pro features are on the way.
 
 Made for ADHD brains, loved by anyone who wants to do one thing well.
 
@@ -76,15 +76,27 @@ Hello world 🌱 This is unADHD 1.0 — one calm place to hold one intent at a t
 
 ---
 
-## Subscriptions (create in App Store Connect, submit WITH this build)
-One subscription group ("unADHD Pro"), two auto-renewable subscriptions. Product IDs must match the app:
+## In-app purchases (create in App Store Connect, submit WITH this build)
+Three ways to get Pro — all unlock the same thing (unlimited intents). Product IDs must match the app exactly.
+
+**Auto-renewable subscriptions** — one subscription group ("unADHD Pro"):
 
 | Product ID | Reference name | Price | Duration | Intro offer |
 |---|---|---|---|---|
 | `com.mvpinnoventures.unadhd.pro.monthly` | Pro Monthly | your choice (e.g. $2.99) | 1 month | 7-day free trial |
 | `com.mvpinnoventures.unadhd.pro.yearly`  | Pro Yearly  | your choice (e.g. $19.99) | 1 year  | 7-day free trial |
 
-Each needs a localized display name + description, a price, and the free-trial introductory offer. Enroll in the **Small Business Program** (15% commission under $1M/yr).
+**Non-consumable** (one-time, created separately — NOT in the subscription group):
+
+| Product ID | Reference name | Price | Type | Intro offer |
+|---|---|---|---|---|
+| `com.mvpinnoventures.unadhd.pro.lifetime` | Pro Lifetime | your choice (e.g. $39.99) | Non-consumable | — (one-time, no trial) |
+
+Notes:
+- The **7-day free trial only applies to the subscriptions** — a free trial is a subscription feature. Lifetime is a straight one-time purchase (you pay once, Pro forever), so it has no trial.
+- Each needs a localized display name + description and a price.
+- Enroll in the **Small Business Program** (15% commission under $1M/yr) — applies to all three.
+- Prices above are placeholders from the local test config; set your real "small" prices in App Store Connect.
 
 ---
 

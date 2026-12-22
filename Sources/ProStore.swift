@@ -20,10 +20,14 @@ final class ProStore: ObservableObject {
     // Product identifiers. These must match the products you create in
     // App Store Connect *and* the ids in Store.storekit (used for local testing).
     enum ProductID {
-        static let monthly = "com.mvpinnoventures.unadhd.pro.monthly"
-        static let yearly  = "com.mvpinnoventures.unadhd.pro.yearly"
-        static let all: [String] = [monthly, yearly]
+        static let monthly  = "com.mvpinnoventures.unadhd.pro.monthly"
+        static let yearly   = "com.mvpinnoventures.unadhd.pro.yearly"
+        static let lifetime = "com.mvpinnoventures.unadhd.pro.lifetime"  // one-time, non-consumable
+        static let all: [String] = [monthly, yearly, lifetime]
     }
+
+    /// Lifetime is a one-time purchase (non-consumable), not a subscription.
+    func isLifetime(_ product: Product) -> Bool { product.id == ProductID.lifetime }
 
     /// The purchasable subscriptions, cheapest first. Empty until loaded.
     @Published private(set) var products: [Product] = []
@@ -136,9 +140,11 @@ final class ProStore: ObservableObject {
     /// The subscription's own localized price string ("$2.99"), from StoreKit.
     func priceText(for product: Product) -> String { product.displayPrice }
 
-    /// "/month" or "/year" for the renewal period, when StoreKit reports one.
+    /// "/month" or "/year" for the renewal period; "one-time" for lifetime.
     func periodText(for product: Product) -> String {
-        guard let period = product.subscription?.subscriptionPeriod else { return "" }
+        guard let period = product.subscription?.subscriptionPeriod else {
+            return isLifetime(product) ? "one-time" : ""
+        }
         switch period.unit {
         case .day:   return period.value == 7 ? "/week" : "/\(period.value) days"
         case .week:  return "/week"
