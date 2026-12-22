@@ -17,8 +17,8 @@ packages:
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "0.6.2"        # CFBundleShortVersionString — public version
-    CURRENT_PROJECT_VERSION: "6"      # CFBundleVersion — build number (bump each upload)
+    MARKETING_VERSION: "1.0"          # CFBundleShortVersionString — public version
+    CURRENT_PROJECT_VERSION: "1"      # CFBundleVersion — build number (bump each upload)
     CODE_SIGN_STYLE: Automatic
     DEVELOPMENT_TEAM: ""              # <-- set your Team in Xcode ▸ Signing & Capabilities
     ENABLE_HARDENED_RUNTIME: YES

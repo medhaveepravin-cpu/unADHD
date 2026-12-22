@@ -38,7 +38,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         _ = ProStore.shared
 
         // Restore any saved account session and refresh server-side Pro.
-        _ = AccountManager.shared
+        // Off in v1 until sync ships (see Features.swift).
+        if Features.accountsEnabled { _ = AccountManager.shared }
     }
 }
 

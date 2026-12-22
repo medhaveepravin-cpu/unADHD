@@ -9,11 +9,17 @@ struct PaywallView: View {
     @ObservedObject var pro = ProStore.shared
     @State private var selected: Product?
 
-    private let benefits: [(String, String)] = [
-        ("infinity",            "Unlimited intents — no daily limit"),
-        ("arrow.triangle.2.circlepath", "Sync across all your devices"),
-        ("sparkles",            "Everything in the free app, always"),
-    ]
+    private var benefits: [(String, String)] {
+        var items: [(String, String)] = [
+            ("infinity", "Unlimited intents — no daily limit"),
+            ("sparkles", "Everything in the free app, always"),
+        ]
+        // Only promise sync once it actually works (post-iPhone).
+        if Features.accountsEnabled {
+            items.insert(("arrow.triangle.2.circlepath", "Sync across all your devices"), at: 1)
+        }
+        return items
+    }
 
     var body: some View {
         ZStack {
@@ -52,7 +58,8 @@ struct PaywallView: View {
                                                 startPoint: .topLeading, endPoint: .bottomTrailing))
                 .padding(.top, 6)
 
-            Text("Unlimited focus, on every device.")
+            Text(Features.accountsEnabled ? "Unlimited focus, on every device."
+                                           : "Focus without limits.")
                 .font(Theme.Typo.callout)
                 .foregroundStyle(Theme.subtle)
                 .padding(.top, 4)
@@ -199,14 +206,16 @@ struct PaywallView: View {
                 .buttonStyle(.plain)
                 .disabled(pro.working)
 
-                Button {
-                    store.showPaywall = false
-                    store.showLogin = true
-                } label: {
-                    Text("Already Pro? Sign in")
-                        .font(Theme.Typo.caption).foregroundStyle(Theme.accent)
+                if Features.accountsEnabled {
+                    Button {
+                        store.showPaywall = false
+                        store.showLogin = true
+                    } label: {
+                        Text("Already Pro? Sign in")
+                            .font(Theme.Typo.caption).foregroundStyle(Theme.accent)
+                    }
+                    .buttonStyle(.plain)
                 }
-                .buttonStyle(.plain)
             }
 
             Text("Auto-renews until cancelled. Manage or cancel anytime in System Settings ▸ Apple ID ▸ Subscriptions.")
@@ -214,6 +223,15 @@ struct PaywallView: View {
                 .foregroundStyle(Theme.subtle)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
+
+            // Required for auto-renewable subscriptions (App Store 3.1.2).
+            HStack(spacing: 6) {
+                Link("Terms of Use", destination: Features.termsOfUseURL)
+                Text("·").foregroundStyle(Theme.subtle)
+                Link("Privacy Policy", destination: Features.privacyPolicyURL)
+            }
+            .font(.system(size: 10, weight: .semibold, design: .rounded))
+            .tint(Theme.accent)
         }
     }
 }

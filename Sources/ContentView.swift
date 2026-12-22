@@ -438,7 +438,9 @@ struct ContentView: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("unADHD Pro")
                         .font(Theme.Typo.headline).foregroundStyle(Theme.ink)
-                    Text("Unlimited intents · syncing across your devices")
+                    Text(Features.accountsEnabled
+                         ? "Unlimited intents · syncing across your devices"
+                         : "Unlimited intents · thank you 💜")
                         .font(Theme.Typo.caption).foregroundStyle(Theme.subtle)
                 }
                 Spacer()
@@ -480,7 +482,14 @@ struct ContentView: View {
     }
 
     // Account: sign in to sync / carry Pro across devices, or sign out.
+    // Hidden until sync actually works (Features.accountsEnabled) — see Features.swift.
     @ViewBuilder private var accountGroup: some View {
+        if Features.accountsEnabled {
+            accountGroupBody
+        }
+    }
+
+    @ViewBuilder private var accountGroupBody: some View {
         VStack(alignment: .leading, spacing: Theme.Space.sm) {
             label("ACCOUNT")
             VStack(alignment: .leading, spacing: Theme.Space.md) {
